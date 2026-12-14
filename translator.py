@@ -6,7 +6,7 @@ from functools import lru_cache
 from text_preprocessor import split_sentences
 
 MODEL_NAME = os.getenv("SETU_MODEL_NAME", "facebook/nllb-200-distilled-600M")
-MODEL_REVISION = os.getenv("SETU_MODEL_REVISION") or None  # pin a commit later
+MODEL_REVISION = os.getenv("SETU_MODEL_REVISION","f8d333a098d19b4fd9a8b18f94170487ad3f821d") or None  # pin a commit later
 REQUIRE_SAFETENSORS = os.getenv("SETU_REQUIRE_SAFETENSORS", "false").lower() == "true"
 
 
