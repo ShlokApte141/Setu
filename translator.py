@@ -7,8 +7,9 @@ from text_preprocessor import split_sentences
 
 MODEL_NAME = os.getenv("SETU_MODEL_NAME", "facebook/nllb-200-distilled-600M")
 MODEL_REVISION = os.getenv("SETU_MODEL_REVISION") or None  # pin a commit later
+REQUIRE_SAFETENSORS = os.getenv("SETU_REQUIRE_SAFETENSORS", "false").lower() == "true"
 
-# Setu language code -> NLLB language code (language_Script)
+
 LANGUAGE_CODES = {
     "en": "eng_Latn",
     "hi": "hin_Deva",
@@ -19,7 +20,7 @@ LANGUAGE_CODES = {
 MAX_INPUT_TOKENS = 256
 MAX_NEW_TOKENS = 256
 
-# The tokenizer keeps state (source language), so only one thread at a time.
+
 _generate_lock = threading.Lock()
 
 
@@ -67,8 +68,9 @@ def load_model():
         model = AutoModelForSeq2SeqLM.from_pretrained(
             MODEL_NAME,
             revision=MODEL_REVISION,
-            torch_dtype=dtype,
-            use_safetensors=True,  # refuse pickle-based weight files
+            dtype=dtype,
+            # True = refuse pickle .bin files; None = use safetensors if available
+            use_safetensors=True if REQUIRE_SAFETENSORS else None,
         ).to(device)
     except Exception as error:
         raise ModelUnavailableError(f"Could not load model {MODEL_NAME}.") from error
