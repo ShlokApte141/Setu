@@ -1,0 +1,4 @@
+# Install on a machine/runtime that can run PyTorch (Colab or a GPU PC).
+# torch: use the command for your platform from pytorch.org/get-started/locally
+transformers==4.57.6
+sentencepiece==0.2.3
