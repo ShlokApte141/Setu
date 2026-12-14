@@ -49,3 +49,7 @@ def test_split_sentences_hindi_danda():
 def test_clean_token_strips_punctuation_and_lowercases():
     assert clean_token("Hain,") == "hain"
     assert clean_token("है।") == "है"
+
+def test_normalize_removes_space_before_punctuation():
+    assert normalize_text("How are you ? Fine .") == "How are you? Fine."
+    assert normalize_text("मैं ठीक हूँ ।") == "मैं ठीक हूँ।"

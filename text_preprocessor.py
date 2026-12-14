@@ -32,6 +32,7 @@ def normalize_text(text):
     text = re.sub(r"([!?.])\1{2,}", r"\1\1", text)    # repeated punctuation
     text = re.sub(r"([^\W\d_])\1{3,}", r"\1\1", text)  # repeated LETTERS only
     text = re.sub(r"\s+", " ", text)                   # collapse whitespace
+    text = re.sub(r"\s+([?!.,;:।])", r"\1", text) 
     return text.strip()
 
 
