@@ -4,3 +4,4 @@ streamlit
 requests
 httpx
 pytest
+indic-transliteration==2.3.117
