@@ -107,3 +107,12 @@ def test_model_failure_is_not_hidden():
         raise RuntimeError("model down")
     with pytest.raises(RuntimeError):
         pipeline.run_pipeline("Hello", "auto", "hi", "natural", translate_fn=broken_model)
+
+
+def test_hinglish_with_missing_space_after_comma():
+    calls = []
+    result = pipeline.run_pipeline(
+        "My Name is shlok,aur main ek data scientist hoon.", "auto", "en", "natural",
+        translate_fn=make_fake_translator(calls))
+    assert result["source_lang_used"] == "hi"
+    assert calls[0][0] == "My Name is shlok, और main एक data scientist हूँ."

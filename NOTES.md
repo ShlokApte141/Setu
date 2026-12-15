@@ -17,3 +17,11 @@
 - en -> hi: formality inconsistent ("How are you?" gave informal "तुम", "Hello, how are you?" gave formal "आप").
 - en -> mr: "I will meet you tomorrow." gave "उद्या भेटू" (pronouns dropped, "I" became "we").
 - Input "you ?" kept the space before "?" in the output (fixed in normalize_text).
+
+
+## Pipeline experiment (Colab, NLLB-200 600M)
+- Hinglish and Gujarati-English mixes: pipeline route (detect, transliterate, translate from the Indian language) gave correct English.
+  Forcing English as source gave phonetic garbage in Gujarati script.
+- "shlok,aur main ..." failed: no space after comma broke tokenizing, and "hoon"/"ek" were missing from the word lists. Fixed.
+- "tame kem cho" -> transliteration correct (તમે કેમ છો) but model output "Why Are You?" (model error, "કેમ" read as "why").
+- Known weakness: "main" (Hindi "I") is also an English word, so it is not in the word lists.

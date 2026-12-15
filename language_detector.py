@@ -8,13 +8,13 @@ ROMAN_WORDS = {
     "hi": {"hai", "hain", "nahi", "nahin", "kal", "aaj", "bahut", "kya", "mera", "meri",
            "mujhe", "tum", "aap", "hum", "tha", "thi", "kaise", "kyun", "acha", "accha",
            "theek", "yaar", "bhai", "milte", "karna", "raha", "rahi", "aur", "lekin",
-           "abhi", "chalo", "tu"},
+           "abhi", "chalo", "tu","abhi", "chalo", "tu", "hoon", "ek"},
     "gu": {"hu", "tame", "tamne", "mane", "mara", "maro", "mari", "kale", "aaje", "nathi",
            "che", "chhe", "chu", "chhu", "cho", "kem", "shu", "saru", "saras", "avi",
-           "avu", "javu", "jaish", "saku", "ame", "ane", "bahu", "nahi"},
+           "avu", "javu", "jaish", "saku", "ame", "ane", "bahu", "nahi","avu", "javu", "jaish", "saku", "ame", "ane", "bahu", "nahi", "ek"},
     "mr": {"mi", "tumhi", "aahe", "ahe", "aahet", "ahet", "nahi", "kay", "kaay", "kuthe",
            "kasa", "kashi", "aaj", "udya", "majha", "majhi", "mala", "tula", "ani",
-           "kiti", "khup", "tu", "zala"},
+           "kiti", "khup", "tu", "zala","kiti", "khup", "tu", "zala", "ek"},
 }
 
 ENGLISH_WORDS = {

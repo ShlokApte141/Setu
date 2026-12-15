@@ -41,3 +41,10 @@ def test_code_mixed_gujarati_english():
 
 def test_pure_english_is_not_code_mixed():
     assert detect_code_mixing("Where is the railway station?")["is_code_mixed"] is False
+
+def test_code_mixed_with_missing_space_after_comma():
+    from text_preprocessor import normalize_text
+    text = normalize_text("My Name is shlok,aur main ek data scientist hoon.")
+    result = detect_code_mixing(text)
+    assert result["is_code_mixed"] is True
+    assert result["languages_found"] == ["en", "hi"]

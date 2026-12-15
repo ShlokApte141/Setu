@@ -53,3 +53,8 @@ def test_clean_token_strips_punctuation_and_lowercases():
 def test_normalize_removes_space_before_punctuation():
     assert normalize_text("How are you ? Fine .") == "How are you? Fine."
     assert normalize_text("मैं ठीक हूँ ।") == "मैं ठीक हूँ।"
+
+def test_normalize_adds_space_after_comma_before_a_letter():
+    assert normalize_text("shlok,aur main") == "shlok, aur main"
+    assert normalize_text("Hello,World!Yes") == "Hello, World! Yes"
+    assert normalize_text("It costs 3,500 rupees") == "It costs 3,500 rupees"
