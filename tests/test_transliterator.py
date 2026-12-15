@@ -36,3 +36,11 @@ def test_code_mixed_hinglish_sentence():
 def test_unsupported_language_raises():
     with pytest.raises(ValueError):
         transliterate_text("namaste", "ta")
+
+def test_main_means_i_when_the_sentence_is_clearly_hindi():
+    result = transliterate_text("aur main ek hoon", "hi", only_known_indic=True)
+    assert result == "और मैं एक हूँ"
+
+
+def test_main_stays_english_in_an_english_sentence():
+    assert transliterate_text("the main road", "hi", only_known_indic=True) == "the main road"
