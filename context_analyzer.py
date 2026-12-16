@@ -116,3 +116,16 @@ def polish_output(text, target_lang, style):
             text = text.replace(wrong, right)
             notes.append("replaced literal Gujarati greeting with the everyday one")
     return text, notes
+
+
+KNOWN_PHRASES = {
+    ("gu", "en"): {"તમે કેમ છો": "How are you?", "કેમ છો": "How are you?"},
+    ("gu", "hi"): {"તમે કેમ છો": "आप कैसे हैं?", "કેમ છો": "आप कैसे हैं?"},
+    ("gu", "mr"): {"તમે કેમ છો": "तुम्ही कसे आहात?", "કેમ છો": "तुम्ही कसे आहात?"},
+}
+
+
+def lookup_phrase(text, source_lang, target_lang):
+    """Return a hand-written translation if the whole text is a known phrase."""
+    key = " ".join(clean_token(token) for token in text.split())
+    return KNOWN_PHRASES.get((source_lang, target_lang), {}).get(key)

@@ -116,3 +116,19 @@ def test_hinglish_with_missing_space_after_comma():
         translate_fn=make_fake_translator(calls))
     assert result["source_lang_used"] == "hi"
     assert calls[0][0] == "My Name is shlok, और मैं एक data scientist हूँ."
+
+
+def test_gujarati_greeting_uses_the_table_and_skips_the_model():
+    calls = []
+    result = pipeline.run_pipeline("tame kem cho", "auto", "en", "natural",
+                                   translate_fn=make_fake_translator(calls))
+    assert result["translated_text"] == "How are you?"
+    assert calls == []
+    assert any("greeting table" in note for note in result["notes"])
+
+
+def test_literal_style_bypasses_the_greeting_table():
+    calls = []
+    pipeline.run_pipeline("tame kem cho", "auto", "en", "literal",
+                          translate_fn=make_fake_translator(calls))
+    assert calls == [("તમે કેમ છો", "gu", "en")]

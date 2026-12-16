@@ -56,3 +56,14 @@ def test_gujarati_greeting_untouched_in_literal_style():
 
 def test_polish_does_nothing_for_other_languages():
     assert polish_output("तुम कैसे हो?", "hi", "natural") == ("तुम कैसे हो?", [])
+
+def test_lookup_phrase_finds_gujarati_greeting():
+    from context_analyzer import lookup_phrase
+    assert lookup_phrase("તમે કેમ છો?", "gu", "en") == "How are you?"
+    assert lookup_phrase("  કેમ છો ", "gu", "hi") == "आप कैसे हैं?"
+
+
+def test_lookup_phrase_returns_none_for_other_text():
+    from context_analyzer import lookup_phrase
+    assert lookup_phrase("તમે કેમ છો, મજામાં?", "gu", "en") is None
+    assert lookup_phrase("How are you?", "en", "gu") is None

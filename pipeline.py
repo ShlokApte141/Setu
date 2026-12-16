@@ -6,7 +6,7 @@ Each step lives in its own module. This file only calls them in order and
 collects what happened (warnings, notes) so the UI can show it.
 """
 import translator
-from context_analyzer import analyze_tone, apply_style, polish_output
+from context_analyzer import analyze_tone, apply_style, lookup_phrase, polish_output
 from language_detector import detect_code_mixing, detect_language
 from text_preprocessor import count_scripts, normalize_text
 from transliterator import TransliterationUnavailable, transliterate_text
@@ -72,9 +72,13 @@ def run_pipeline(text, source_lang="auto", target_lang="hi", style="natural",
             warnings.append("Transliteration package missing; romanized text was sent as it is.")
 
     # 6. Translate (skip when both languages are the same)
+    known_phrase = None if style == "literal" else lookup_phrase(text, source, target_lang)
     if source == target_lang:
         warnings.append("Source and target language are the same; nothing was translated.")
         translated = text
+    elif known_phrase:
+        translated = known_phrase
+        notes.append("used the hand-written greeting table (model not called)")
     else:
         translated = translate_fn(text, source, target_lang)
 
