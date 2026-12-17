@@ -14,6 +14,10 @@ from transliterator import TransliterationUnavailable, transliterate_text
 INDIAN_LANGUAGES = ("hi", "gu", "mr")
 
 
+class InputError(ValueError):
+    """The user's text cannot be processed. The message is safe to show."""
+
+
 def pick_source_language(source_lang, detection, mixing):
     """Return (language_code, warnings). An explicit choice always wins."""
     if source_lang != "auto":
@@ -30,7 +34,7 @@ def pick_source_language(source_lang, detection, mixing):
         return "hi", ["Mixed text: the Indian language is unclear, assuming Hindi."]
 
     if detection["language"] == "unknown":
-        raise ValueError("Could not detect the language of this text.")
+        raise InputError("Could not detect the language of this text.")
     return detection["language"], []
 
 
@@ -42,7 +46,7 @@ def run_pipeline(text, source_lang="auto", target_lang="hi", style="natural",
 
     # 1. Validate (basic for now; security.py replaces this in Stage 6)
     if not isinstance(text, str) or not text.strip():
-        raise ValueError("Text must not be empty.")
+        raise InputError("Text must not be empty.")
 
     # 2. Normalize
     text = normalize_text(text)
@@ -71,7 +75,7 @@ def run_pipeline(text, source_lang="auto", target_lang="hi", style="natural",
         except TransliterationUnavailable:
             warnings.append("Transliteration package missing; romanized text was sent as it is.")
 
-    # 6. Translate (skip when both languages are the same)
+    # 6. Translate (skip when both languages are the same, or the phrase is known)
     known_phrase = None if style == "literal" else lookup_phrase(text, source, target_lang)
     if source == target_lang:
         warnings.append("Source and target language are the same; nothing was translated.")
